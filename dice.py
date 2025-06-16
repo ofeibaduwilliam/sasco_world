@@ -18,8 +18,8 @@ def main():
         elif choice == "n":
                 sys.exit("Thanks for playing")
         else:
-            print("Invalid input\n")
-            continue
+            print("Invalid input \n")
+            continue 
 
                     
 
