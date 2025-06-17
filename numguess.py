@@ -10,10 +10,13 @@ def main():
     ties = 0
     tries = 0
     print("Welcome to the Number Guessing Game!")
-    number = random.randint(1, 100)
+    print("Select your difficulty")
+    first = int(input("What is your lowest expected number? ").strip())
+    last = int(input("What is your highest expected number? ").strip())
+    number = random.randint(first, last)
     a = 0
     while a != number:
-        a = input("Guess the number (between 1 and 100 inclusive):")
+        a = int(input("Guess the number (between 1 and 100 inclusive):").strip())
         if a > number:
             print("Too high!, try again.")
             tries += 1
