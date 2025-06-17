@@ -15,6 +15,7 @@ def main():
                     final.append(random.randint(1,6))
                     number_of_turns += 1
                 print(tuple(final))
+                print(f"You have rolled the dice {number_of_turns} times.")
         elif choice == "n":
                 sys.exit("Thanks for playing")
         else:
