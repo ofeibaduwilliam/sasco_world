@@ -1,5 +1,5 @@
 import logging
-
+# logging.disable(logging.CRITICAL), this disables all the logging stuff
 logging.basicConfig(filename="loggerlog.txt", level=logging.DEBUG, format=' %(asctime)s -  %(levelname)s -  %(message)s')
 logging.debug('Start of program')
 
