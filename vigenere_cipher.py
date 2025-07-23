@@ -2,29 +2,32 @@ text = 'Hello Zaira'
 custom_key = 'python'
 
 def vigenere(message, key, direction=1):
+    key = key.lower()
     key_index = 0
     alphabet = 'abcdefghijklmnopqrstuvwxyz'
     final = ''
+    
     for char in message.lower():
-        # Append space to the message
         if char == ' ':
             final += char
-        else:        
-            # Find the right key character to encode
+        elif char in alphabet:
             key_char = key[key_index % len(key)]
-            key_index += 1
-            # Define the offset and the encrypted letter
             offset = alphabet.index(key_char)
-            index = alphabet.find(char)
-            new_index = (index + offset*direction) % len(alphabet)
+            index = alphabet.index(char)
+            new_index = (index + offset * direction) % len(alphabet)
             final += alphabet[new_index]
+            key_index += 1
+        else:
+            final += char  # Preserve punctuation, etc.
+            
     return final
 
-def encrypt(message, key):
-    vigenere(message, key)
 
-def decrypt(message, key):
-    vigenere(message, key, direction=-1)
+def encrypt(text, created_key):
+    return vigenere(text, created_key)
+
+def decrypt(text, created_key):
+    return vigenere(text, created_key, direction=-1)
 
 encryption = encrypt(text, custom_key)
 print(encryption)
