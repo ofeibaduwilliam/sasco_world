@@ -8,7 +8,7 @@ def vigenere(message, key, direction=1):
     final = ''
     
     for char in message.lower():
-        if char == ' ':
+        if char == ' ' or char not in alphabet:
             final += char
         elif char in alphabet:
             key_char = key[key_index % len(key)]
