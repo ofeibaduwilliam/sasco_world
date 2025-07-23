@@ -4,11 +4,11 @@ custom_key = 'python'
 def vigenere(message, key, direction=1):
     key_index = 0
     alphabet = 'abcdefghijklmnopqrstuvwxyz'
-    encrypted_text = ''
+    final = ''
     for char in message.lower():
         # Append space to the message
         if char == ' ':
-            encrypted_text += char
+            final += char
         else:        
             # Find the right key character to encode
             key_char = key[key_index % len(key)]
@@ -18,14 +18,14 @@ def vigenere(message, key, direction=1):
             offset = alphabet.index(key_char)
             index = alphabet.find(char)
             new_index = (index + offset*direction) % len(alphabet)
-            encrypted_text += alphabet[new_index]
-    return encrypted_text
+            final += alphabet[new_index]
+    return final
 
 def encrypt(message, key):
     vigenere(message, key)
 
 def decrypt(message, key):
-    vigenere(message, key, -1)
+    vigenere(message, key, direction=-1)
 
 encryption = encrypt(text, custom_key)
 print(encryption)
